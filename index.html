@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter - Split Bills Easily</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="header-content">
+                <i class="fas fa-calculator"></i>
+                <h1>Expense Splitter</h1>
+                <p>Split bills with friends instantly</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Expense Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="expenseAmount">Total Amount</label>
+                    <div class="input-wrapper">
+                        <span class="currency">₹</span>
+                        <input type="number" id="expenseAmount" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="splitType">Split Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="splitType" value="equal" checked>
+                            <span class="radio-custom"></span>
+                            Equal Split
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="splitType" value="custom">
+                            <span class="radio-custom"></span>
+                            Custom Shares
+                        </label>
+                    </div>
+                </div>
+
+                <div class="participants-section" id="participantsSection">
+                    <div class="input-group">
+                        <label>Number of People</label>
+                        <div class="input-wrapper">
+                            <button class="counter-btn" id="decreasePeople">-</button>
+                            <input type="number" id="numPeople" value="2" min="1" max="20">
+                            <button class="counter-btn" id="increasePeople">+</button>
+                        </div>
+                    </div>
+
+                    <div class="people-list" id="peopleList">
+                        <div class="person-input">
+                            <input type="text" placeholder="Person 1" maxlength="20">
+                            <input type="number" placeholder="₹0.00" step="0.01" class="share-amount">
+                        </div>
+                        <div class="person-input">
+                            <input type="text" placeholder="Person 2" maxlength="20">
+                            <input type="number" placeholder="₹0.00" step="0.01" class="share-amount">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="calculate-btn" id="calculateBtn">
+                    <i class="fas fa-magic"></i>
+                    Calculate Split
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Split Results</h2>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+
+                <div class="summary">
+                    <div class="summary-item">
+                        <span>Total Amount:</span>
+                        <span id="totalDisplay">₹0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Number of People:</span>
+                        <span id="peopleCount">0</span>
+                    </div>
+                </div>
+
+                <div class="results-list" id="resultsList"></div>
+
+                <div class="total-owed">
+                    <div class="owed-amount" id="totalOwed">₹0.00 each</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Saved in your browser • Data persists across sessions</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
